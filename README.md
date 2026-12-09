@@ -27,3 +27,8 @@ Tecnología utilizada
 Autor
 
 David israel abril Benavides
+## Evidencia del proyecto
+
+**Video de funcionamiento del programa:**
+
+[Ver video de Adivina el Número en YouTube](https://youtu.be/wYTt9SC66h0?si=kVDZgLZUk0TUMDvV
