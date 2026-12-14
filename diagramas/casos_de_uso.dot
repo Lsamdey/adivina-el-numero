@@ -1,0 +1,18 @@
+
+digraph UseCases {
+ graph [rankdir=LR, splines=polyline, nodesep=0.55, ranksep=0.85, pad=0.25, bgcolor="white"];
+ node [fontname="Arial", fontsize=11, color="#315A78", penwidth=1.5];
+ edge [color="#485563", penwidth=1.25, dir=none];
+ user [shape=plaintext, label="Usuario", fontsize=12];
+ subgraph cluster_system {
+   label="Sistema: Adivina el número";
+   fontname="Arial"; fontsize=14; fontcolor="#8C004B";
+   style="rounded"; color="#315A78"; penwidth=1.6;
+   start [shape=ellipse,label="Iniciar partida"];
+   answer [shape=ellipse,label="Responder: mayor / menor / correcto"];
+   attempts [shape=ellipse,label="Consultar intentos"];
+   replay [shape=ellipse,label="Jugar nuevamente"];
+   {rank=same; start; answer; attempts; replay}
+ }
+ user -> start; user -> answer; user -> attempts; user -> replay;
+}

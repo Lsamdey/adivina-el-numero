@@ -1,0 +1,19 @@
+
+digraph Architecture {
+ graph [rankdir=TB, splines=ortho, nodesep=0.55, ranksep=0.5, pad=0.25, bgcolor="white"];
+ node [shape=box, style="rounded", fontname="Arial", fontsize=11, margin="0.18,0.12", color="#315A78", penwidth=1.5];
+ edge [fontname="Arial", fontsize=9, color="#485563", arrowsize=0.75, penwidth=1.2];
+ user [label="Usuario"];
+ ui [label="Interfaz de consola\n(entrada y visualización)"];
+ control [label="Control de partida\n(main() y jugar())"];
+ validator [label="Validador de respuestas\n(obtener_respuesta())"];
+ search [label="Algoritmo de búsqueda binaria\n(calcular propuesta)"];
+ state [label="Gestión del rango y los intentos\n(actualizar límites y contador)"];
+ user -> ui -> control;
+ control -> validator;
+ control -> search;
+ control -> state;
+ {rank=same; validator; search; state}
+ note [shape=plaintext, label="Aplicación local · datos temporales en memoria · sin servidor ni base de datos", fontsize=9, fontcolor="#485563"];
+ validator -> note [style=invis]; search -> note [style=invis]; state -> note [style=invis];
+}

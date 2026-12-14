@@ -1,0 +1,30 @@
+
+digraph Flow {
+ graph [rankdir=TB, splines=ortho, nodesep=0.48, ranksep=0.45, pad=0.2, bgcolor="white"];
+ node [fontname="Arial", fontsize=10, color="#315A78", penwidth=1.4, margin="0.15,0.10"];
+ edge [fontname="Arial", fontsize=9, color="#485563", arrowsize=0.75, penwidth=1.1];
+ start [shape=oval,label="INICIO"];
+ init [shape=box,style="rounded",label="Nueva partida\nMínimo = 1 · Máximo = 100\nIntentos = 0"];
+ guess [shape=box,style="rounded",label="Calcular punto medio\nIncrementar intentos\nMostrar propuesta"];
+ input [shape=box,style="rounded",label="Leer pista del usuario\nM = mayor · N = menor · C = correcto"];
+ decision [shape=diamond,label="¿Qué respondió?"];
+ greater [shape=box,style="rounded",label="MAYOR\nNuevo mínimo = propuesta + 1"];
+ less [shape=box,style="rounded",label="MENOR\nNuevo máximo = propuesta - 1"];
+ correct [shape=box,style="rounded",label="CORRECTO\nMostrar número e intentos"];
+ valid [shape=diamond,label="¿El nuevo intervalo\nes válido?"];
+ error [shape=box,style="rounded",label="Informar contradicción\nSolicitar corregir la pista"];
+ again [shape=diamond,label="¿Jugar otra vez?"];
+ end [shape=oval,label="FIN"];
+ start -> init -> guess -> input -> decision;
+ decision -> greater [label="M"];
+ decision -> less [label="N"];
+ decision -> correct [label="C"];
+ greater -> valid; less -> valid;
+ valid -> guess [label="Sí",constraint=false];
+ valid -> error [label="No"];
+ error -> input;
+ correct -> again;
+ again -> init [label="Sí",constraint=false];
+ again -> end [label="No"];
+ {rank=same; greater; correct; less}
+}

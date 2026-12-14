@@ -1,0 +1,19 @@
+RESULTADO DE PRUEBAS AUTOMATIZADAS\nComando: python -m unittest discover -s tests -v\nEstado: TODAS LAS PRUEBAS APROBADAS\nCasos: los 100 números del rango; entrada inválida; pista contradictoria; contador de intentos.\n\nSpreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_encuentra_todos_los_numeros_del_rango (test_adivina_el_numero.TestAdivinaElNumero.test_encuentra_todos_los_numeros_del_rango) ... ok
+test_muestra_conteo_de_intentos (test_adivina_el_numero.TestAdivinaElNumero.test_muestra_conteo_de_intentos) ... ok
+test_rechaza_entrada_invalida (test_adivina_el_numero.TestAdivinaElNumero.test_rechaza_entrada_invalida) ... ok
+test_repite_pregunta_ante_pista_contradictoria (test_adivina_el_numero.TestAdivinaElNumero.test_repite_pregunta_ante_pista_contradictoria) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.064s
+
+OK
